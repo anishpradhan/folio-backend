@@ -1,7 +1,7 @@
 """Backend settings, read from environment variables and `backend/.env`. Keys never leave this process."""
 
 from __future__ import annotations
-
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -10,9 +10,11 @@ from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-
+ENV = os.getenv("ENVIRONMENT", "dev")  # "production" or "development"
 
 class Settings(BaseSettings):
+    ENV: str = ENV
+    DEBUG: bool = False
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
 
     host: str = "127.0.0.1"
