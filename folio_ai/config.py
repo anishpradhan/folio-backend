@@ -46,6 +46,7 @@ class Settings(BaseSettings):
 
     # Embedded Qdrant (on-disk) by default; set QDRANT_URL to use a Qdrant server instead.
     qdrant_url: str | None = None
+    qdrant_port: int = 6333
     qdrant_api_key: SecretStr | None = None
 
     # Embeddings: "auto" uses OpenAI when a key is configured, otherwise the local model.
