@@ -45,8 +45,8 @@ class Settings(BaseSettings):
     chat_passages: int = 8  # retrieved passages per answer (hybrid hit@8 = 1.0 on the eval set)
 
     # Embedded Qdrant (on-disk) by default; set QDRANT_URL to use a Qdrant server instead.
-    qdrant_url: str = "http://localhost:6333"
-    qdrant_api_key: SecretStr = "sk_live_L7CG3fOTq5ZzwmIU8IFXTwak4bjOlacc4UUi9_LFtSw"
+    qdrant_url: str | None = None
+    qdrant_api_key: SecretStr | None = None
 
     # Embeddings: "auto" uses OpenAI when a key is configured, otherwise the local model.
     embedding_provider: Literal["auto", "openai", "local"] = "auto"
